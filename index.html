@@ -282,6 +282,22 @@
     .ms-dropdown.open {
       display: block;
     }
+    .ms-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.35);
+      z-index: 1999;
+      touch-action: none;
+    }
+    .ms-backdrop.open {
+      display: block;
+    }
+    @media (min-width: 1024px) {
+      .ms-backdrop {
+        background: transparent;
+      }
+    }
     .ms-search {
       width: 100%;
       padding: 8px 12px;
@@ -948,6 +964,7 @@
   </style>
 </head>
 <body>
+  <div id="msBackdrop" class="ms-backdrop"></div>
   <div class="vertical-wrapper">
     <!-- Tajuk Utama + Logo DOF + Penukar Mod Penuh -->
     <div class="header-card" style="justify-content: space-between; flex-wrap: wrap;">
@@ -1968,9 +1985,27 @@
       btn.innerText = grid.classList.contains('collapsed') ? 'Papar Penapis ▼' : 'Sembunyi Penapis ▲';
     }
 
+    function closeAllMultiSelectDropdowns() {
+      document.querySelectorAll('.ms-dropdown').forEach(el => el.classList.remove('open'));
+      const bd = document.getElementById('msBackdrop');
+      if (bd) bd.classList.remove('open');
+    }
+
+    (function initBackdropHandler() {
+      const bd = document.getElementById('msBackdrop');
+      if (!bd) return;
+      ['touchstart', 'mousedown', 'click'].forEach(evtName => {
+        bd.addEventListener(evtName, function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          closeAllMultiSelectDropdowns();
+        }, { passive: false });
+      });
+    })();
+
     document.addEventListener('click', function(e) {
       if (!e.target.closest('.ms-container')) {
-        document.querySelectorAll('.ms-dropdown').forEach(el => el.classList.remove('open'));
+        closeAllMultiSelectDropdowns();
       }
     });
 
@@ -2065,8 +2100,12 @@
     function toggleDropdown(key) {
       const target = document.getElementById(`drop-${key}`);
       const isOpen = target.classList.contains('open');
-      document.querySelectorAll('.ms-dropdown').forEach(el => el.classList.remove('open'));
-      if (!isOpen) target.classList.add('open');
+      closeAllMultiSelectDropdowns();
+      if (!isOpen) {
+        target.classList.add('open');
+        const bd = document.getElementById('msBackdrop');
+        if (bd) bd.classList.add('open');
+      }
     }
 
     function filterOptionsList(key, query) {
@@ -3799,8 +3838,12 @@
       const target = document.getElementById(`ldg-drop-${key}`);
       if (!target) return;
       const isOpen = target.classList.contains('open');
-      document.querySelectorAll('.ms-dropdown').forEach(el => el.classList.remove('open'));
-      if (!isOpen) target.classList.add('open');
+      closeAllMultiSelectDropdowns();
+      if (!isOpen) {
+        target.classList.add('open');
+        const bd = document.getElementById('msBackdrop');
+        if (bd) bd.classList.add('open');
+      }
     }
 
     function filterLadangOptionsList(key, query) {
