@@ -15,11 +15,7 @@
       --card: #ffffff;
       --ink: #0f172a;
       --muted: #475569;
-      --border: #1e293b;
-      --shadow-sm: 2px 2px 0px #1e293b;
-      --shadow-md: 4px 4px 0px #1e293b;
-      --shadow-lg: 6px 6px 0px #1e293b;
-    }
+      --border: #1e293b;    }
 
     * {
       box-sizing: border-box;
@@ -53,9 +49,7 @@
       color: #ffffff;
       padding: 12px 14px;
       border-radius: 0px;
-      border: 2px solid var(--border);
-      box-shadow: var(--shadow-md);
-      display: flex;
+      border: 2px solid var(--border);      display: flex;
       align-items: center;
       gap: 12px;
     }
@@ -66,9 +60,7 @@
       justify-content: center;
       background: #ffffff;
       padding: 4px;
-      border: 1.5px solid var(--border);
-      box-shadow: 2px 2px 0px #0284c7;
-    }
+      border: 1.5px solid var(--border);    }
     .logo-wrap img {
       width: 44px;
       height: 44px;
@@ -125,9 +117,7 @@
       background: #38bdf8;
       color: #0f172a;
       border: 1px solid #0f172a;
-      font-weight: 800;
-      box-shadow: 2px 2px 0px #0f172a;
-    }
+      font-weight: 800;    }
     @media (max-width: 767px) {
       .main-mode-switch {
         width: 100%;
@@ -150,9 +140,7 @@
       padding: 8px 10px;
       border-radius: 0px;
       border: 2px solid var(--border);
-      border-left: 6px solid #0284c7;
-      box-shadow: var(--shadow-md);
-    }
+      border-left: 6px solid #0284c7;    }
     .filter-header {
       display: flex;
       justify-content: space-between;
@@ -198,24 +186,19 @@
     .btn-default {
       background: #0284c7;
       color: #ffffff;
-      border: 1.5px solid var(--border);
-      box-shadow: 2px 2px 0px var(--border);
-      padding: 4px 9px;
+      border: 1.5px solid var(--border);      padding: 4px 9px;
       border-radius: 0px;
       font-size: 0.64rem;
       font-weight: 700;
       cursor: pointer;
     }
     .btn-default:active, .btn-reset:active, .btn-collapse:active {
-      transform: translate(1.5px, 1.5px);
-      box-shadow: none;
+      opacity: 0.85;
     }
     .btn-reset {
       background: #e11d48;
       color: #ffffff;
-      border: 1.5px solid var(--border);
-      box-shadow: 2px 2px 0px var(--border);
-      padding: 4px 9px;
+      border: 1.5px solid var(--border);      padding: 4px 9px;
       border-radius: 0px;
       font-size: 0.64rem;
       font-weight: 700;
@@ -224,9 +207,7 @@
     .btn-collapse {
       background: #f8fafc;
       color: #1e293b;
-      border: 1.5px solid var(--border);
-      box-shadow: 2px 2px 0px var(--border);
-      padding: 4px 9px;
+      border: 1.5px solid var(--border);      padding: 4px 9px;
       border-radius: 0px;
       font-size: 0.64rem;
       font-weight: 700;
@@ -277,9 +258,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 3px;
-      box-shadow: 2px 2px 0px var(--border);
-    }
+      gap: 3px;    }
     .ms-btn.active {
       border-color: var(--border);
       background: #bae6fd;
@@ -301,9 +280,7 @@
       max-width: 340px;
       background: #ffffff;
       border: 2px solid var(--border);
-      border-radius: 0px;
-      box-shadow: var(--shadow-lg);
-      z-index: 2000;
+      border-radius: 0px;      z-index: 2000;
       padding: 14px;
       text-align: left;
     }
@@ -338,9 +315,7 @@
     }
     .ms-search:focus {
       outline: none;
-      background: #ffffff;
-      box-shadow: 2px 2px 0px #0284c7;
-    }
+      background: #ffffff;    }
     .ms-actions {
       display: flex;
       justify-content: space-between;
@@ -352,9 +327,7 @@
     .ms-actions button {
       flex: 1;
       background: #e0f2fe;
-      border: 1.5px solid var(--border);
-      box-shadow: 2px 2px 0px var(--border);
-      padding: 6px 10px;
+      border: 1.5px solid var(--border);      padding: 6px 10px;
       border-radius: 0px;
       font-size: 0.74rem;
       font-weight: 700;
@@ -404,9 +377,7 @@
     .unit-notice {
       display: none;
       background: #fef3c7;
-      border: 2px solid var(--border);
-      box-shadow: var(--shadow-sm);
-      color: #92400e;
+      border: 2px solid var(--border);      color: #92400e;
       padding: 10px 14px;
       border-radius: 0px;
       font-size: 0.82rem;
@@ -426,9 +397,7 @@
       padding: 10px 8px;
       border-radius: 0px;
       border: 2px solid var(--border);
-      color: #ffffff;
-      box-shadow: var(--shadow-md);
-      display: flex;
+      color: #ffffff;      display: flex;
       flex-direction: row;
       justify-content: space-between;
       align-items: center;
@@ -453,9 +422,7 @@
       opacity: 1;
       flex-shrink: 0;
       background: rgba(255, 255, 255, 0.92);
-      border: 1.5px solid var(--border);
-      box-shadow: 2px 2px 0px var(--border);
-      padding: 4px;
+      border: 1.5px solid var(--border);      padding: 4px;
     }
     .kpi-label {
       font-size: 0.56rem;
@@ -488,9 +455,7 @@
       padding: 11px 9px;
       border-radius: 0px;
       border: 2px solid var(--border);
-      border-top: 5px solid #0284c7;
-      box-shadow: var(--shadow-md);
-      min-width: 0;
+      border-top: 5px solid #0284c7;      min-width: 0;
       max-width: 100%;
       overflow: hidden;
     }
@@ -541,18 +506,14 @@
     }
     .badge.clickable-legend {
       cursor: pointer;
-      user-select: none;
-      box-shadow: 1.5px 1.5px 0px var(--border);
-      transition: transform 0.12s ease;
+      user-select: none;      transition: transform 0.12s ease;
     }
     .badge.clickable-legend:hover {
       transform: translate(-1px, -1px);
     }
     .badge.clickable-legend.hidden-series {
       opacity: 0.45;
-      text-decoration: line-through;
-      box-shadow: none;
-      filter: grayscale(75%);
+      text-decoration: line-through;      filter: grayscale(75%);
     }
 
     .canvas-container {
@@ -653,9 +614,7 @@
       padding: 45px 20px;
       background: #ffffff;
       border-radius: 0px;
-      border: 2px solid var(--border);
-      box-shadow: var(--shadow-md);
-      font-size: 1.05rem;
+      border: 2px solid var(--border);      font-size: 1.05rem;
       font-weight: 700;
       color: #0369a1;
       display: flex;
@@ -717,9 +676,7 @@
       margin-bottom: 12px;
     }
     .btn-export {
-      border: 1.5px solid var(--border);
-      box-shadow: var(--shadow-sm);
-      border-radius: 0px;
+      border: 1.5px solid var(--border);      border-radius: 0px;
       padding: 8px 14px;
       font-size: 0.85rem;
       font-weight: 700;
@@ -739,9 +696,7 @@
       background: #ffffff;
       padding: 8px;
       border-radius: 0px;
-      border: 2px solid var(--border);
-      box-shadow: var(--shadow-md);
-    }
+      border: 2px solid var(--border);    }
     @media (min-width: 1024px) {
       .submod-nav {
         grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -759,9 +714,7 @@
       font-weight: 700;
       cursor: pointer;
       text-align: center;
-      line-height: 1.25;
-      box-shadow: 2px 2px 0px var(--border);
-      transition: all 0.12s ease;
+      line-height: 1.25;      transition: all 0.12s ease;
     }
     @media (min-width: 1024px) {
       .submod-btn {
@@ -778,9 +731,7 @@
       background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
       color: #ffffff;
       border-color: var(--border);
-      font-weight: 800;
-      box-shadow: 3px 3px 0px var(--border);
-      transform: translate(-1px, -1px);
+      font-weight: 800;      transform: translate(-1px, -1px);
     }
     .submod-pane {
       display: none;
@@ -805,9 +756,7 @@
       border-left: 6px solid #0284c7;
       border-radius: 0px;
       align-items: center;
-      justify-content: space-between;
-      box-shadow: var(--shadow-sm);
-    }
+      justify-content: space-between;    }
     .inchart-group {
       display: flex;
       align-items: center;
@@ -823,9 +772,7 @@
     .inchart-select {
       padding: 6px 12px;
       border-radius: 0px;
-      border: 1.5px solid var(--border);
-      box-shadow: 2px 2px 0px var(--border);
-      background: #f0f9ff;
+      border: 1.5px solid var(--border);      background: #f0f9ff;
       color: #0369a1;
       font-size: 0.8rem;
       font-weight: 700;
@@ -840,9 +787,7 @@
     }
     .mover-box {
       border: 1.5px solid var(--border);
-      border-radius: 0px;
-      box-shadow: var(--shadow-sm);
-      padding: 12px;
+      border-radius: 0px;      padding: 12px;
       background: #ffffff;
     }
     .mover-box h4 {
@@ -879,18 +824,18 @@
       body { padding: 20px 0; }
       .vertical-wrapper { width: 90%; max-width: 90%; gap: 16px; }
       .dash-stack { gap: 16px; }
-      .header-card { padding: 16px 20px; border-radius: 0px; border-width: 2.5px; box-shadow: var(--shadow-lg); gap: 16px; }
+      .header-card { padding: 16px 20px; border-radius: 0px; border-width: 2.5px; gap: 16px; }
       .logo-wrap img { width: 72px; height: 72px; }
       .header-text h1 { font-size: 1.62rem; }
       .header-text p { font-size: 0.88rem; }
-      .filter-card { position: static; padding: 14px 18px; border-radius: 0px; border-width: 2px; border-left-width: 8px; box-shadow: var(--shadow-md); }
+      .filter-card { position: static; padding: 14px 18px; border-radius: 0px; border-width: 2px; border-left-width: 8px; }
       .filter-header { gap: 8px; }
       .filter-header span.f-title { font-size: 0.82rem; }
       .active-summary-pill { font-size: 0.74rem; padding: 3px 10px; max-width: none; }
       .btn-default, .btn-reset, .btn-collapse { padding: 6px 12px; font-size: 0.76rem; }
       .kpi-grid { grid-template-columns: repeat(3, 1fr); gap: 15px; }
       .kpi-grid.cols-4 { grid-template-columns: repeat(4, 1fr); gap: 15px; }
-      .kpi-box { flex-direction: row; align-items: center; padding: 18px 20px; border-radius: 0px; border-width: 2px; box-shadow: 5px 5px 0px var(--border); }
+      .kpi-box { flex-direction: row; align-items: center; padding: 18px 20px; border-radius: 0px; border-width: 2px; }
       .kpi-icon-clean { font-size: 2.7rem; padding: 6px; }
       .kpi-label { font-size: 0.75rem; }
       .kpi-num { font-size: 1.55rem; }
@@ -909,7 +854,7 @@
         max-width: 300px;
         padding: 10px;
       }
-      .chart-section { padding: 16px; border-radius: 0px; border-width: 2px; border-top-width: 6px; box-shadow: 5px 5px 0px var(--border); }
+      .chart-section { padding: 16px; border-radius: 0px; border-width: 2px; border-top-width: 6px; }
       .chart-top { margin-bottom: 12px; padding: 0 0 8px 0; }
       .chart-title { font-size: 1.02rem; margin-bottom: 8px; }
       .metric-badges { gap: 6px; }
@@ -1513,7 +1458,7 @@
             <h2 class="chart-title" style="margin:0;">L8. Direktori Senarai Ladang Akuakultur (Klik Lajur Susun)</h2>
             <input type="text" id="ldgSearchInput" placeholder="Cari Kunci Ladang, Kod eBio, Daerah, Parlimen atau Spesies..."
               oninput="renderLadangDirTable()"
-              style="padding:7px 12px; border:1.5px solid #1e293b; box-shadow:2px 2px 0px #1e293b; border-radius:0px; font-size:0.8rem; font-weight:600; min-width:250px; background:#f8fafc;">
+              style="padding:7px 12px; border:1.5px solid #1e293b; border-radius:0px; font-size:0.8rem; font-weight:600; min-width:250px; background:#f8fafc;">
           </div>
           <div class="table-scroll">
             <table>
@@ -1550,9 +1495,9 @@
           <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; max-width:380px; margin:0 auto;">
             <input type="password" id="bantuanPwdInput" placeholder="Masukkan kata laluan..."
               onkeydown="if(event.key==='Enter') unlockBantuanTab()"
-              style="flex:1; min-width:190px; padding:10px 14px; border:1.5px solid #1e293b; box-shadow:2px 2px 0px #1e293b; border-radius:0px; font-size:0.9rem; font-weight:600; background:#f8fafc;">
+              style="flex:1; min-width:190px; padding:10px 14px; border:1.5px solid #1e293b; border-radius:0px; font-size:0.9rem; font-weight:600; background:#f8fafc;">
             <button type="button" onclick="unlockBantuanTab()"
-              style="background:#0284c7; color:#ffffff; border:1.5px solid #1e293b; box-shadow:3px 3px 0px #1e293b; padding:10px 18px; border-radius:0px; font-weight:800; font-size:0.88rem; cursor:pointer;">
+              style="background:#0284c7; color:#ffffff; border:1.5px solid #1e293b; padding:10px 18px; border-radius:0px; font-weight:800; font-size:0.88rem; cursor:pointer;">
               Buka Akses
             </button>
           </div>
@@ -1561,7 +1506,7 @@
           </div>
           <div style="margin-top:18px;">
             <button type="button" onclick="switchMainModule('pengeluaran')"
-              style="background:#f1f5f9; color:#0369a1; border:1.5px solid #1e293b; box-shadow:2px 2px 0px #1e293b; padding:6px 14px; border-radius:0px; font-size:0.78rem; font-weight:700; cursor:pointer;">
+              style="background:#f1f5f9; color:#0369a1; border:1.5px solid #1e293b; padding:6px 14px; border-radius:0px; font-size:0.78rem; font-weight:700; cursor:pointer;">
               ← Kembali ke Dashboard Pengeluaran
             </button>
           </div>
@@ -1622,7 +1567,7 @@
             </div>
           </div>
 
-        <div id="bantuanLoader" style="display:none; text-align:center; padding:24px; background:#fff; border:2px solid #1e293b; box-shadow:4px 4px 0px #1e293b; border-radius:0px; font-weight:700; color:#0369a1;">
+        <div id="bantuanLoader" style="display:none; text-align:center; padding:24px; background:#fff; border:2px solid #1e293b; border-radius:0px; font-weight:700; color:#0369a1;">
           Sedang memuatkan rekod Bantuan Akuakultur 2021–2025...
         </div>
 
@@ -1788,7 +1733,7 @@
             <h2 class="chart-title" style="margin:0;">B7C. Ringkasan Penerima Mengikut Kod Pemohon (Klik Lajur Susun)</h2>
             <input type="text" id="bntSearchKodPemohon" placeholder="Cari Kod Pemohon atau Negeri..."
               oninput="renderBntPemohonTable()"
-              style="padding:7px 12px; border:1.5px solid #1e293b; box-shadow:2px 2px 0px #1e293b; border-radius:0px; font-size:0.8rem; font-weight:600; min-width:210px; background:#f8fafc;">
+              style="padding:7px 12px; border:1.5px solid #1e293b; border-radius:0px; font-size:0.8rem; font-weight:600; min-width:210px; background:#f8fafc;">
           </div>
           <div class="table-scroll">
             <table>
@@ -3094,7 +3039,7 @@
         html += `
           <tr>
             <td colspan="5" style="text-align:center; padding:10px; background:#f0f9ff;">
-              <button type="button" onclick="toggleAllSpeciesRows()" style="background:#0284c7; color:#fff; border:1.5px solid #1e293b; box-shadow:2px 2px 0px #1e293b; padding:6px 14px; border-radius:0px; font-weight:700; cursor:pointer; font-size:0.78rem;">
+              <button type="button" onclick="toggleAllSpeciesRows()" style="background:#0284c7; color:#fff; border:1.5px solid #1e293b; padding:6px 14px; border-radius:0px; font-weight:700; cursor:pointer; font-size:0.78rem;">
                 ${showAllSpeciesRows ? 'Ringkaskan Top 30 Spesies' : `Papar Semua (${rows.length} Spesies)`}
               </button>
             </td>
@@ -3164,7 +3109,7 @@
         html += `
           <tr>
             <td colspan="5" style="text-align:center; padding:10px; background:#f5f3ff;">
-              <button type="button" onclick="toggleAllDaerahRows()" style="background:#4f46e5; color:#fff; border:1.5px solid #1e293b; box-shadow:2px 2px 0px #1e293b; padding:6px 14px; border-radius:0px; font-weight:700; cursor:pointer; font-size:0.78rem;">
+              <button type="button" onclick="toggleAllDaerahRows()" style="background:#4f46e5; color:#fff; border:1.5px solid #1e293b; padding:6px 14px; border-radius:0px; font-weight:700; cursor:pointer; font-size:0.78rem;">
                 ${showAllDaerahRows ? 'Ringkaskan Top 30 Daerah' : `Papar Semua (${rows.length} Daerah)`}
               </button>
             </td>
@@ -3728,7 +3673,7 @@
         html += `
           <tr>
             <td colspan="4" style="text-align:center; padding:10px; background:#f5f3ff;">
-              <button type="button" onclick="toggleAllBntPemohonRows()" style="background:#6d28d9; color:#fff; border:1.5px solid #1e293b; box-shadow:2px 2px 0px #1e293b; padding:6px 14px; border-radius:0px; font-weight:700; cursor:pointer; font-size:0.78rem;">
+              <button type="button" onclick="toggleAllBntPemohonRows()" style="background:#6d28d9; color:#fff; border:1.5px solid #1e293b; padding:6px 14px; border-radius:0px; font-weight:700; cursor:pointer; font-size:0.78rem;">
                 ${showAllBntPemohon ? 'Ringkaskan Top 50 Penerima' : `Papar Semua (${sorted.length} Kod Pemohon)`}
               </button>
             </td>
@@ -4595,7 +4540,7 @@
         const hasCoord = r.lat && r.lng && !isNaN(Number(r.lat)) && !isNaN(Number(r.lng)) && Number(r.lat) !== 0;
         const mapBtn = hasCoord
           ? `<a href="https://www.google.com/maps?q=${encodeURIComponent(r.lat + ',' + r.lng)}" target="_blank" rel="noopener"
-               style="background:#e0f2fe; color:#0369a1; border:1px solid #1e293b; box-shadow:1.5px 1.5px 0px #1e293b; padding:3px 8px; border-radius:0px; font-weight:700; font-size:0.74rem; text-decoration:none; display:inline-block;">📍 Peta</a>`
+               style="background:#e0f2fe; color:#0369a1; border:1px solid #1e293b; padding:3px 8px; border-radius:0px; font-weight:700; font-size:0.74rem; text-decoration:none; display:inline-block;">📍 Peta</a>`
           : `<span style="color:#94a3b8; font-size:0.74rem;">-</span>`;
 
         return `
@@ -4615,7 +4560,7 @@
         html += `
           <tr>
             <td colspan="8" style="text-align:center; padding:10px; background:#f0fdfa;">
-              <button type="button" onclick="toggleAllLdgDirRows()" style="background:#0d9488; color:#fff; border:1.5px solid #1e293b; box-shadow:2px 2px 0px #1e293b; padding:6px 14px; border-radius:0px; font-weight:700; cursor:pointer; font-size:0.78rem;">
+              <button type="button" onclick="toggleAllLdgDirRows()" style="background:#0d9488; color:#fff; border:1.5px solid #1e293b; padding:6px 14px; border-radius:0px; font-weight:700; cursor:pointer; font-size:0.78rem;">
                 ${showAllLdgDir ? 'Ringkaskan Top 50 Ladang' : `Papar Semua (${sorted.length} Rekod Ladang)`}
               </button>
             </td>
