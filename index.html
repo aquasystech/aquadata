@@ -1381,6 +1381,41 @@
       min-height: 0 !important;
       width: 100% !important;
     }
+
+    /* =========================================================
+       RANDOM SLIDE TRANSITION EFFECTS (MOD TV SKRIN PENUH)
+       ========================================================= */
+    @keyframes tvTransSlideRight {
+      0%   { opacity: 0; transform: translateX(70px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes tvTransSlideLeft {
+      0%   { opacity: 0; transform: translateX(-70px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes tvTransSlideUp {
+      0%   { opacity: 0; transform: translateY(55px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes tvTransZoomIn {
+      0%   { opacity: 0; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes tvTransFlipY {
+      0%   { opacity: 0; transform: perspective(1200px) rotateY(14deg) scale(0.96); }
+      100% { opacity: 1; transform: perspective(1200px) rotateY(0deg) scale(1); }
+    }
+    @keyframes tvTransWipeReveal {
+      0%   { opacity: 0; clip-path: inset(0 100% 0 0); }
+      100% { opacity: 1; clip-path: inset(0 0% 0 0); }
+    }
+
+    body.tv-mode-active .tv-anim-slide-right { animation: tvTransSlideRight 0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    body.tv-mode-active .tv-anim-slide-left  { animation: tvTransSlideLeft  0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    body.tv-mode-active .tv-anim-slide-up    { animation: tvTransSlideUp    0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    body.tv-mode-active .tv-anim-zoom-in     { animation: tvTransZoomIn     0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    body.tv-mode-active .tv-anim-flip-y      { animation: tvTransFlipY      0.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    body.tv-mode-active .tv-anim-wipe        { animation: tvTransWipeReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
   </style>
 </head>
 <body>
@@ -2964,11 +2999,12 @@
     }
 
     const kpiAnimFrames = {};
-    function animateKpiValue(elId, targetVal, formatterFn, duration = 950) {
+    function animateKpiValue(elId, targetVal, formatterFn, customDuration) {
       const el = document.getElementById(elId);
       if (!el) return;
       if (kpiAnimFrames[elId]) cancelAnimationFrame(kpiAnimFrames[elId]);
 
+      const duration = customDuration || (isTvMode ? 5000 : 1400);
       const end = Number(targetVal || 0);
       if (end === 0) {
         el.innerText = formatterFn(0);
@@ -3067,23 +3103,29 @@
       const hasBar = chartType === 'bar' ||
         (config.data && Array.isArray(config.data.datasets) && config.data.datasets.some(ds => ds.type === 'bar'));
 
-      // Animasi pembentukan graf secara hidup (Bar mencanak naik + Line melakar dari kiri ke kanan)
-      const baseDuration = isTvMode ? 1500 : 1050;
+      // Animasi pembentukan graf secara perlahan & elegan (5000ms dalam Mod TV, 1200ms dalam mod biasa)
+      const totalTargetMs = isTvMode ? 5000 : 1200;
+      const totalPts = (config.data && Array.isArray(config.data.labels)) ? Math.max(config.data.labels.length, 1) : 12;
+
       const animCfg = {
-        duration: baseDuration,
-        easing: 'easeOutQuart'
+        duration: isTvMode ? 2400 : 950,
+        easing: 'easeOutCubic'
       };
 
       if (hasBar) {
+        const staggerStep = isTvMode
+          ? Math.min(240, Math.max(75, Math.floor((totalTargetMs * 0.55) / totalPts)))
+          : 45;
         animCfg.delay = (ctx) => {
           if (ctx.type !== 'data' || ctx.mode !== 'default') return 0;
-          return (ctx.dataIndex * 45) + (ctx.datasetIndex * 110);
+          return (ctx.dataIndex * staggerStep) + (ctx.datasetIndex * (isTvMode ? 260 : 110));
         };
       }
 
       if (hasLine) {
-        const totalPts = (config.data && Array.isArray(config.data.labels)) ? Math.max(config.data.labels.length, 1) : 12;
-        const delayBetweenPoints = Math.min(95, Math.floor(baseDuration / totalPts));
+        const delayBetweenPoints = isTvMode
+          ? Math.max(120, Math.floor((totalTargetMs * 0.78) / totalPts))
+          : Math.min(95, Math.floor(1100 / totalPts));
         const previousY = (ctx) => {
           if (ctx.index === 0) return ctx.chart.scales.y ? ctx.chart.scales.y.getPixelForValue(0) : 0;
           const meta = ctx.chart.getDatasetMeta(ctx.datasetIndex);
@@ -3106,7 +3148,7 @@
         animCfg.y = {
           type: 'number',
           easing: 'easeOutQuart',
-          duration: Math.max(450, delayBetweenPoints * 2.5),
+          duration: isTvMode ? Math.max(900, delayBetweenPoints * 2.4) : Math.max(450, delayBetweenPoints * 2.5),
           from: previousY,
           delay(ctx) {
             if (ctx.type !== 'data' || ctx.yStarted) return 0;
@@ -4780,10 +4822,10 @@
         .map(([u, v]) => `${fmtNum(v, 0)} ${u}`)
         .join(' • ') || 'Tiada unit bukan-hektar';
 
-      document.getElementById('kpiLdgTotal').innerText = fmtNum(totalLadang, 0);
+      animateKpiValue('kpiLdgTotal', totalLadang, v => fmtNum(v, 0));
       document.getElementById('kpiLdgAktifSub').innerText =
         `${fmtNum(totalAktif, 0)} Aktif • ${fmtNum(totalSkl, 0)} Berlesen SKL`;
-      document.getElementById('kpiLdgHektar').innerText = `${fmtNum(totalHektar, 2)} Ha`;
+      animateKpiValue('kpiLdgHektar', totalHektar, v => `${fmtNum(v, 2)} Ha`);
       document.getElementById('kpiLdgUnitLainSub').innerText = `Unit Lain: ${unitLainStr}`;
 
       // 2. Penghubungan Silang dengan Dataset Pengeluaran (rawData) mengikut 5 dimensi sepunya
@@ -4835,8 +4877,8 @@
         prodByNegSis[key].rm   += rmVal;
       });
 
-      document.getElementById('kpiLdgLinkPeng').innerText = fmtNum(linkedPengVal, decUnit);
-      document.getElementById('kpiLdgLinkRm').innerText   = formatRMShort(linkedRm);
+      animateKpiValue('kpiLdgLinkPeng', linkedPengVal, v => fmtNum(v, decUnit));
+      animateKpiValue('kpiLdgLinkRm', linkedRm, v => formatRMShort(v));
       const avgPengPerFarm = totalLadang > 0 ? (linkedPengVal / totalLadang) : 0;
       document.getElementById('kpiLdgLinkProdSub').innerText =
         `Purata Hasil/Ladang: ${fmtNum(avgPengPerFarm, decUnit)} ${uCfgLink.unit}`;
@@ -5350,8 +5392,27 @@
       }
     });
 
+    const TV_TRANSITION_CLASSES = [
+      'tv-anim-slide-right',
+      'tv-anim-slide-left',
+      'tv-anim-slide-up',
+      'tv-anim-zoom-in',
+      'tv-anim-flip-y',
+      'tv-anim-wipe'
+    ];
+    let lastTvTransition = '';
+
+    function getRandomTvTransitionClass() {
+      const pool = TV_TRANSITION_CLASSES.filter(c => c !== lastTvTransition);
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      lastTvTransition = chosen;
+      return chosen;
+    }
+
     function clearTvSpotlightClasses() {
-      document.querySelectorAll('.tv-spotlight-active').forEach(el => el.classList.remove('tv-spotlight-active'));
+      document.querySelectorAll('.tv-spotlight-active').forEach(el => {
+        el.classList.remove('tv-spotlight-active', ...TV_TRANSITION_CLASSES);
+      });
       document.querySelectorAll('.tv-hidden-in-slide').forEach(el => el.classList.remove('tv-hidden-in-slide'));
       document.querySelectorAll('.tv-row-spotlight').forEach(el => el.classList.remove('tv-row-spotlight'));
     }
@@ -5369,7 +5430,11 @@
       }
       if (!targetEl) return;
 
+      const transClass = getRandomTvTransitionClass();
       targetEl.classList.add('tv-spotlight-active');
+      // Force reflow so browser restarts CSS transition animation cleanly on every slide
+      void targetEl.offsetWidth;
+      targetEl.classList.add(transClass);
 
       // Sembunyikan semua elemen adik-beradik pada aras kontena modul & baris grid supaya 1 elemen sahaja memenuhi skrin
       if (slide.mode === 'pengeluaran') {
@@ -5411,16 +5476,17 @@
         });
       }
 
-      // Paksa carta melaras semula saiz penuh skrin & mainkan animasi lukisan graf
+      // Paksa carta melaras semula saiz penuh skrin & terapkan kelajuan animasi 5 saat
       if (slide.canvasId && chartInstances[slide.canvasId]) {
         setTimeout(() => {
           const ch = chartInstances[slide.canvasId];
           if (ch) {
+            applyDynamicChartAnimation(ch.config);
             ch.resize();
             ch.reset();
             ch.update();
           }
-        }, 60);
+        }, 70);
       }
     }
 
