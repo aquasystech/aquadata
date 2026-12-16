@@ -1096,7 +1096,7 @@
     }
 
     /* =========================================================
-       MOD TV SKRIN BESAR PEJABAT (AUTO-PLAY + PROGRESS BAR)
+       MOD TV SKRIN PENUH 1-DEMI-1 (FULLSCREEN SPOTLIGHT 10 SAAT)
        ========================================================= */
     .tv-progress-wrap {
       display: none;
@@ -1104,9 +1104,9 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 5px;
+      height: 6px;
       background: rgba(15, 23, 42, 0.25);
-      z-index: 3000;
+      z-index: 4000;
     }
     body.tv-mode-active .tv-progress-wrap {
       display: block;
@@ -1219,23 +1219,167 @@
       50% { opacity: 0.35; transform: scale(0.8); }
     }
 
-    /* Apabila Mod TV aktif, sembunyikan kotak penapis supaya skrin penuh dengan KPI & Graf */
-    body.tv-mode-active .filter-card {
+    /* Bar Kawalan Terapung Sudut Bawah Kanan dalam Skrin Penuh */
+    .tv-floating-dock {
+      display: none;
+      position: fixed;
+      bottom: 16px;
+      right: 18px;
+      z-index: 4100;
+      background: rgba(15, 23, 42, 0.9);
+      border: 2px solid #38bdf8;
+      padding: 6px;
+      gap: 6px;
+      align-items: center;
+      opacity: 0.32;
+      transition: opacity 0.25s ease;
+    }
+    body.tv-mode-active .tv-floating-dock {
+      display: flex;
+    }
+    .tv-floating-dock:hover,
+    body.tv-paused .tv-floating-dock {
+      opacity: 1;
+    }
+    .tv-dock-btn {
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 7px 12px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tv-dock-btn:hover {
+      background: #0284c7;
+      color: #ffffff;
+    }
+    .tv-dock-btn.exit {
+      background: #e11d48;
+      border-color: #fda4af;
+      color: #ffffff;
+    }
+
+    /* SUSUN ATUR SKRIN PENUH 1-DEMI-1 APABILA MOD TV AKTIF */
+    body.tv-mode-active {
+      overflow: hidden !important;
+      padding: 0 !important;
+    }
+    body.tv-mode-active .desktop-sidebar,
+    body.tv-mode-active .mobile-bottom-nav,
+    body.tv-mode-active .filter-card,
+    body.tv-mode-active .submod-nav,
+    body.tv-mode-active .inchart-controls,
+    body.tv-mode-active #unitNotice,
+    body.tv-mode-active #ldgUnitNotice {
       display: none !important;
     }
-    @media (min-width: 1024px) {
-      body.tv-mode-active .kpi-num {
-        font-size: 1.85rem;
-      }
-      body.tv-mode-active .chart-title {
-        font-size: 1.12rem;
-      }
-      body.tv-mode-active .canvas-container {
-        height: 410px;
-      }
-      body.tv-mode-active .canvas-container.tall {
-        height: 500px;
-      }
+    body.tv-mode-active .main-stage {
+      margin-left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      padding: 14px 20px !important;
+      display: flex;
+      flex-direction: column;
+    }
+    body.tv-mode-active .vertical-wrapper {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 100% !important;
+      margin: 0 !important;
+      padding-bottom: 0 !important;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    body.tv-mode-active .header-card {
+      padding: 10px 16px !important;
+      flex-shrink: 0;
+    }
+    body.tv-mode-active .header-card .logo-wrap {
+      display: flex !important;
+    }
+    body.tv-mode-active .header-card .logo-wrap img {
+      width: 48px !important;
+      height: 48px !important;
+    }
+    body.tv-mode-active #dashboardContent,
+    body.tv-mode-active #modulePengeluaranWrap,
+    body.tv-mode-active #moduleLadangWrap,
+    body.tv-mode-active #ladangContent,
+    body.tv-mode-active .submod-pane.active {
+      flex: 1;
+      min-height: 0;
+      height: 100%;
+    }
+
+    /* Sorok semua elemen anak dalam modul aktif kecuali yang ditanda .tv-spotlight-active */
+    body.tv-mode-active .tv-hidden-in-slide {
+      display: none !important;
+    }
+    body.tv-mode-active .tv-row-spotlight {
+      display: flex !important;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+    }
+
+    /* Slaid Kad KPI Gergasi Skrin Penuh */
+    body.tv-mode-active .kpi-grid.tv-spotlight-active {
+      display: grid !important;
+      flex: 1;
+      align-content: center;
+      gap: 24px !important;
+      padding: 12px 0;
+    }
+    body.tv-mode-active .kpi-grid.tv-spotlight-active .kpi-box {
+      padding: 36px 28px !important;
+      min-height: 240px;
+    }
+    body.tv-mode-active .kpi-grid.tv-spotlight-active .kpi-label {
+      font-size: 1.05rem !important;
+    }
+    body.tv-mode-active .kpi-grid.tv-spotlight-active .kpi-num {
+      font-size: 2.6rem !important;
+      margin: 12px 0 !important;
+    }
+    body.tv-mode-active .kpi-grid.tv-spotlight-active .kpi-unit {
+      font-size: 0.95rem !important;
+      padding: 5px 12px !important;
+    }
+    body.tv-mode-active .kpi-grid.tv-spotlight-active .kpi-icon-clean {
+      font-size: 4.2rem !important;
+      padding: 12px !important;
+    }
+    body.tv-mode-active .kpi-grid.tv-spotlight-active .kpi-yoy {
+      font-size: 0.95rem !important;
+      padding: 4px 10px !important;
+      margin-top: 10px !important;
+    }
+
+    /* Slaid 1 Carta Penuh 1 Skrin */
+    body.tv-mode-active .chart-section.tv-spotlight-active {
+      display: flex !important;
+      flex-direction: column;
+      flex: 1;
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 0;
+      padding: 18px 22px !important;
+    }
+    body.tv-mode-active .chart-section.tv-spotlight-active .chart-title {
+      font-size: 1.38rem !important;
+    }
+    body.tv-mode-active .chart-section.tv-spotlight-active .badge {
+      font-size: 0.85rem !important;
+      padding: 5px 12px !important;
+    }
+    body.tv-mode-active .chart-section.tv-spotlight-active .canvas-container,
+    body.tv-mode-active .chart-section.tv-spotlight-active .canvas-container.tall {
+      flex: 1 !important;
+      height: auto !important;
+      min-height: 0 !important;
+      width: 100% !important;
     }
   </style>
 </head>
@@ -1298,7 +1442,7 @@
             <button type="button" class="sb-tv-mini-btn" onclick="nextTvSlide(true)">⏭ Seterusnya</button>
           </div>
           <div class="sb-tv-status" id="tvSlideIndicator">
-            Slaid 1/4: Ringkasan Semasa
+            Slaid 1/12: Ringkasan KPI
           </div>
         </div>
       </div>
@@ -1325,6 +1469,14 @@
     </button>
   </nav>
 
+  <!-- BAR KAWALAN TERAPUNG MOD TV SKRIN PENUH -->
+  <div class="tv-floating-dock" id="tvFloatingDock" aria-label="Kawalan Skrin Penuh Mod TV">
+    <button type="button" class="tv-dock-btn" onclick="prevTvSlide()">⏮ Sebelum</button>
+    <button type="button" class="tv-dock-btn" id="btnDockPause" onclick="toggleTvPause()">⏸ Jeda</button>
+    <button type="button" class="tv-dock-btn" onclick="nextTvSlide(true)">⏭ Seterusnya</button>
+    <button type="button" class="tv-dock-btn exit" onclick="toggleTvMode(false)">✖ Keluar Mod TV</button>
+  </div>
+
   <main class="main-stage">
   <div class="vertical-wrapper">
     <!-- Tajuk Utama + Logo DOF + Penukar Mod Penuh -->
@@ -1340,7 +1492,7 @@
       </div>
       <div class="tv-live-pill" id="tvHeaderPill" onclick="toggleTvPause()" style="cursor:pointer;" title="Klik untuk Jeda / Sambung Mod TV">
         <span class="tv-pulse-dot"></span>
-        <span id="tvHeaderPillText">MOD TV AKTIF • SLAID 1/4</span>
+        <span id="tvHeaderPillText">MOD TV AKTIF • SLAID 1/12</span>
       </div>
       <div class="main-mode-switch" role="tablist" aria-label="Mod Utama Dashboard">
         <button type="button" class="main-mode-btn active" id="btnModePengeluaran" onclick="switchMainModule('pengeluaran')">
@@ -5146,7 +5298,7 @@
     }
 
     // =========================================================
-    // MOD TV SKRIN BESAR PEJABAT (AUTO-CYCLE & LIVE ANIMATION)
+    // MOD TV SKRIN PENUH 1-DEMI-1 (FULLSCREEN SPOTLIGHT 10 SAAT)
     // =========================================================
     let isTvMode = false;
     let isTvPaused = false;
@@ -5154,48 +5306,148 @@
     let tvTickTimer = null;
     let tvElapsedMs = 0;
     let tvBgRefreshTimer = null;
-    const TV_SLIDE_DURATION_MS = 16000; // 16 saat setiap slaid
+    const TV_SLIDE_DURATION_MS = 10000; // 10 saat setiap slaid
 
-    // Hanya pusingkan modul umum (Pengeluaran & Ladang); modul Bantuan SPeKS berkunci tidak dipaparkan
+    // Susunan Slaid 1-demi-1: Kad KPI Utama diikuti 1 Carta setiap slaid (tanpa modul Bantuan berkunci)
     const TV_SLIDES = [
-      { mode: 'pengeluaran', sub: 'overview', title: '1/4: Pengeluaran — Ringkasan Semasa' },
-      { mode: 'pengeluaran', sub: 'tenyear',  title: '2/4: Pengeluaran — Trend 10 Tahun' },
-      { mode: 'pengeluaran', sub: 'species',  title: '3/4: Pengeluaran — Spesies & Sistem' },
-      { mode: 'ladang',      sub: null,       title: '4/4: Kapasiti & Data Ladang' }
+      { mode: 'pengeluaran', sub: 'overview', targetSelector: '#modulePengeluaranWrap > .kpi-grid', title: 'Ringkasan Utama Pengeluaran (KPI)' },
+      { mode: 'pengeluaran', sub: 'overview', canvasId: 'cMonthlyDual',      title: 'Trend Bulanan: Pengeluaran vs Nilai Borong' },
+      { mode: 'pengeluaran', sub: 'overview', canvasId: 'cMonthlyPrice',     title: 'Trend Bulanan Purata Harga Borong' },
+      { mode: 'pengeluaran', sub: 'overview', canvasId: 'cGeoCombined',      title: 'Kedudukan Negeri: Pengeluaran vs Nilai Borong' },
+      { mode: 'pengeluaran', sub: 'overview', canvasId: 'cBarJenisAkua',     title: 'Pecahan Jenis Akua: Pengeluaran vs Nilai Borong' },
+      { mode: 'pengeluaran', sub: 'tenyear',  canvasId: 'cYearly',           title: 'Prestasi Tahunan Keseluruhan (2017–2026)' },
+      { mode: 'pengeluaran', sub: 'tenyear',  canvasId: 'cLine10Y_monthYear',title: 'Perbandingan Bulanan Antara Tahun (Jan–Dis)' },
+      { mode: 'pengeluaran', sub: 'species',  canvasId: 'cSistem',           title: 'Perbandingan Sistem Ternakan' },
+      { mode: 'pengeluaran', sub: 'species',  canvasId: 'cSpesiesCombined',  title: 'Top 10 Kumpulan Spesies' },
+      { mode: 'ladang',      sub: null,       targetSelector: '#ladangContent > .kpi-grid', title: 'Ringkasan Kapasiti & Data Ladang (KPI)' },
+      { mode: 'ladang',      sub: null,       canvasId: 'cLdgNegeri',        title: 'Kedudukan Negeri: Ladang, Keluasan & Pengeluaran' },
+      { mode: 'ladang',      sub: null,       canvasId: 'cLdgSistem',        title: 'Sistem Ternakan: Ladang, Keluasan & Pengeluaran' }
     ];
 
-    function replayActiveChartsAnimation() {
-      // Hancurkan & lukis semula carta yang kelihatan supaya animasi bar & garis bergerak segar
-      if (activeMainModule === 'pengeluaran') {
-        dirtySubmodules[activeSubmodule] = true;
-        const filtered = getFilteredData(true);
-        const uCfg = detectUnitConfig(filtered);
-        updateKPIs(filtered, uCfg);
-        renderActiveSubmodule();
-      } else if (activeMainModule === 'ladang' && ladangAggData !== null) {
-        renderLadangModule();
+    function requestBrowserFullscreen() {
+      const el = document.documentElement;
+      if (!document.fullscreenElement) {
+        const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+        if (req) {
+          try { req.call(el).catch(() => {}); } catch (e) {}
+        }
+      }
+    }
+
+    function exitBrowserFullscreen() {
+      if (document.fullscreenElement) {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+        if (exit) {
+          try { exit.call(document).catch(() => {}); } catch (e) {}
+        }
+      }
+    }
+
+    // Jika pengguna menekan kekunci ESC untuk keluar dari Fullscreen pelayar, matikan Mod TV dengan kemas
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && isTvMode) {
+        toggleTvMode(false, true);
+      }
+    });
+
+    function clearTvSpotlightClasses() {
+      document.querySelectorAll('.tv-spotlight-active').forEach(el => el.classList.remove('tv-spotlight-active'));
+      document.querySelectorAll('.tv-hidden-in-slide').forEach(el => el.classList.remove('tv-hidden-in-slide'));
+      document.querySelectorAll('.tv-row-spotlight').forEach(el => el.classList.remove('tv-row-spotlight'));
+    }
+
+    function isolateSpotlightElement(slide) {
+      clearTvSpotlightClasses();
+      if (!isTvMode) return;
+
+      let targetEl = null;
+      if (slide.targetSelector) {
+        targetEl = document.querySelector(slide.targetSelector);
+      } else if (slide.canvasId) {
+        const cv = document.getElementById(slide.canvasId);
+        if (cv) targetEl = cv.closest('.chart-section');
+      }
+      if (!targetEl) return;
+
+      targetEl.classList.add('tv-spotlight-active');
+
+      // Sembunyikan semua elemen adik-beradik pada aras kontena modul & baris grid supaya 1 elemen sahaja memenuhi skrin
+      if (slide.mode === 'pengeluaran') {
+        const modWrap = document.getElementById('modulePengeluaranWrap');
+        Array.from(modWrap.children).forEach(child => {
+          if (child === targetEl || child.contains(targetEl)) {
+            child.classList.remove('tv-hidden-in-slide');
+          } else {
+            child.classList.add('tv-hidden-in-slide');
+          }
+        });
+
+        const pane = document.getElementById(`pane-${slide.sub}`);
+        if (pane) {
+          Array.from(pane.children).forEach(row => {
+            if (row === targetEl || row.contains(targetEl)) {
+              row.classList.add('tv-row-spotlight');
+              Array.from(row.children).forEach(col => {
+                if (col !== targetEl) col.classList.add('tv-hidden-in-slide');
+              });
+            } else {
+              row.classList.add('tv-hidden-in-slide');
+            }
+          });
+        }
+      } else if (slide.mode === 'ladang') {
+        const ldgContent = document.getElementById('ladangContent');
+        Array.from(ldgContent.children).forEach(row => {
+          if (row === targetEl || row.contains(targetEl)) {
+            row.classList.add('tv-row-spotlight');
+            if (row !== targetEl) {
+              Array.from(row.children).forEach(col => {
+                if (col !== targetEl) col.classList.add('tv-hidden-in-slide');
+              });
+            }
+          } else {
+            row.classList.add('tv-hidden-in-slide');
+          }
+        });
+      }
+
+      // Paksa carta melaras semula saiz penuh skrin & mainkan animasi lukisan graf
+      if (slide.canvasId && chartInstances[slide.canvasId]) {
+        setTimeout(() => {
+          const ch = chartInstances[slide.canvasId];
+          if (ch) {
+            ch.resize();
+            ch.reset();
+            ch.update();
+          }
+        }, 60);
       }
     }
 
     function updateTvUiIndicators() {
       const slide = TV_SLIDES[tvSlideIdx] || TV_SLIDES[0];
+      const total = TV_SLIDES.length;
+      const numStr = `${tvSlideIdx + 1}/${total}`;
       const indEl = document.getElementById('tvSlideIndicator');
       const pillEl = document.getElementById('tvHeaderPillText');
       const stateEl = document.getElementById('tvModeStateText');
       const btnEl = document.getElementById('btnToggleTvMode');
       const pauseBtn = document.getElementById('btnTvPause');
+      const dockPauseBtn = document.getElementById('btnDockPause');
 
       if (btnEl) btnEl.classList.toggle('tv-on', isTvMode);
       if (stateEl) stateEl.innerText = isTvMode ? 'ON' : 'OFF';
-      if (pauseBtn) pauseBtn.innerText = isTvPaused ? '▶ Sambung' : '⏸ Jeda';
+      const pauseLabel = isTvPaused ? '▶ Sambung' : '⏸ Jeda';
+      if (pauseBtn) pauseBtn.innerText = pauseLabel;
+      if (dockPauseBtn) dockPauseBtn.innerText = pauseLabel;
 
       const statusSuffix = isTvPaused ? ' (DIJEDA)' : '';
-      if (indEl) indEl.innerText = `Slaid ${slide.title}${statusSuffix}`;
-      if (pillEl) pillEl.innerText = `MOD TV${statusSuffix} • SLAID ${slide.title.toUpperCase()}`;
+      if (indEl) indEl.innerText = `Slaid ${numStr}: ${slide.title}${statusSuffix}`;
+      if (pillEl) pillEl.innerText = `MOD TV${statusSuffix} • SLAID ${numStr} — ${slide.title.toUpperCase()}`;
     }
 
     function applyTvSlide(idx) {
-      tvSlideIdx = idx % TV_SLIDES.length;
+      tvSlideIdx = (idx + TV_SLIDES.length) % TV_SLIDES.length;
       tvElapsedMs = 0;
       const bar = document.getElementById('tvProgressBar');
       if (bar) bar.style.width = '0%';
@@ -5209,12 +5461,20 @@
         switchSubmodule(slide.sub);
         const filtered = getFilteredData(true);
         updateKPIs(filtered, detectUnitConfig(filtered));
+        isolateSpotlightElement(slide);
       } else if (slide.mode === 'ladang') {
         if (activeMainModule !== 'ladang') {
           switchMainModule('ladang');
-        } else {
-          renderLadangModule();
         }
+        const waitForLadang = () => {
+          if (ladangAggData !== null) {
+            renderLadangModule();
+            isolateSpotlightElement(slide);
+          } else {
+            setTimeout(waitForLadang, 150);
+          }
+        };
+        waitForLadang();
       }
       updateTvUiIndicators();
     }
@@ -5224,6 +5484,11 @@
       applyTvSlide((tvSlideIdx + 1) % TV_SLIDES.length);
     }
 
+    function prevTvSlide() {
+      tvElapsedMs = 0;
+      applyTvSlide((tvSlideIdx - 1 + TV_SLIDES.length) % TV_SLIDES.length);
+    }
+
     function toggleTvPause() {
       if (!isTvMode) return;
       isTvPaused = !isTvPaused;
@@ -5231,7 +5496,7 @@
       updateTvUiIndicators();
     }
 
-    function toggleTvMode(forceState) {
+    function toggleTvMode(forceState, fromEsc = false) {
       isTvMode = (typeof forceState === 'boolean') ? forceState : !isTvMode;
       isTvPaused = false;
       document.body.classList.toggle('tv-mode-active', isTvMode);
@@ -5241,7 +5506,7 @@
       if (tvBgRefreshTimer) clearInterval(tvBgRefreshTimer);
 
       if (isTvMode) {
-        // Mulakan dari slaid pertama dengan animasi penuh
+        requestBrowserFullscreen();
         applyTvSlide(0);
         const STEP_MS = 200;
         tvTickTimer = setInterval(() => {
@@ -5261,9 +5526,15 @@
           silentBackgroundRefresh();
         }, 30 * 60 * 1000);
       } else {
+        if (!fromEsc) exitBrowserFullscreen();
+        clearTvSpotlightClasses();
         const bar = document.getElementById('tvProgressBar');
         if (bar) bar.style.width = '0%';
         updateTvUiIndicators();
+        // Lukis semula graf dalam saiz susun atur biasa
+        setTimeout(() => {
+          Object.values(chartInstances).forEach(ch => { if (ch) ch.resize(); });
+        }, 80);
       }
     }
 
@@ -5277,9 +5548,9 @@
             jenisAkua: r[4], sTernakan: r[5], kumpSpesies: r[6], spesis: r[7],
             pengeluaran: r[8], nilaiBorong: r[9]
           }));
-          ladangAggData = null; // Reset cache ladang supaya ditarik baharu pada giliran slaid 4
+          ladangAggData = null;
           dirtySubmodules = { overview: true, tenyear: true, species: true, tables: true };
-          replayActiveChartsAnimation();
+          if (isTvMode) applyTvSlide(tvSlideIdx);
         })
         .catch(() => {});
     }
